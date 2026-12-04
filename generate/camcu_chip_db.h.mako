@@ -113,6 +113,19 @@ const mlx_prog_keys_t ${mlx_chip.full_name.lower()}_programming_keys = {
     .values = ${mlx_chip.full_name.lower()}_programming_keys_values,
 };
 % endif
+% if mlx_chip.lin_loader is not None:
+
+const mlx_lin_loader_t ${mlx_chip.full_name.lower()}_lin_loader = {
+    .write_data_lin_resp = ${bool_to_c(mlx_chip.lin_loader.write_data_lin_resp)},
+    .write_data_fast_resp = ${bool_to_c(mlx_chip.lin_loader.write_data_fast_resp)},
+    .addr_flash_keys = ${"0x%04Xu" % mlx_chip.lin_loader.addr_flash_keys if mlx_chip.lin_loader.addr_flash_keys is not None else "0u"},
+% if mlx_chip.lin_loader.prog_keys is not None:
+    .prog_keys = &${mlx_chip.full_name.lower()}_programming_keys,
+% else:
+    .prog_keys = NULL,
+% endif
+};
+% endif
 % if mlx_chip.ppm_loader is not None:
 
 const mlx_ppm_loader_t ${mlx_chip.full_name.lower()}_ppm_loader = {
@@ -150,6 +163,9 @@ const mlx_chip_t ${mlx_chip.full_name.lower()} = {
         .length = sizeof(${mlx_chip.full_name.lower()}_project_ids) / sizeof(mlx_project_id_t),
         .values = ${mlx_chip.full_name.lower()}_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
 % if mlx_chip.flash is not None:
         .flash = &${mlx_chip.full_name.lower()}_flash,
@@ -168,6 +184,11 @@ const mlx_chip_t ${mlx_chip.full_name.lower()} = {
 % endif
     },
     .bootloaders = {
+% if mlx_chip.lin_loader is not None:
+        .lin_loader = &${mlx_chip.full_name.lower()}_lin_loader,
+% else:
+        .lin_loader = NULL,
+% endif
 % if mlx_chip.ppm_loader is not None:
         .ppm_loader = &${mlx_chip.full_name.lower()}_ppm_loader,
 % else:

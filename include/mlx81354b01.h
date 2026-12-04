@@ -83,6 +83,13 @@ const mlx_prog_keys_t mlx81354b01_programming_keys = {
     .values = mlx81354b01_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx81354b01_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x1FDAu,
+    .prog_keys = &mlx81354b01_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx81354b01_ppm_loader = {
     .prog_keys = &mlx81354b01_programming_keys,
     .eeprom_verification_session = true,
@@ -95,12 +102,16 @@ const mlx_chip_t mlx81354b01 = {
         .length = sizeof(mlx81354b01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81354b01_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81354b01_flash,
         .flash_cs = &mlx81354b01_flash_cs,
         .nv_memory = &mlx81354b01_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81354b01_lin_loader,
         .ppm_loader = &mlx81354b01_ppm_loader,
         .uart_loader = NULL,
     },

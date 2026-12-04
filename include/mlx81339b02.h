@@ -87,12 +87,16 @@ const mlx_chip_t mlx81339b02 = {
         .length = sizeof(mlx81339b02_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81339b02_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81339b02_flash,
         .flash_cs = NULL,
         .nv_memory = &mlx81339b02_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = NULL,
         .ppm_loader = &mlx81339b02_ppm_loader,
         .uart_loader = &mlx81339b02_uart_loader,
     },

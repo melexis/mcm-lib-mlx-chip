@@ -80,6 +80,13 @@ const mlx_prog_keys_t mlx81118xab_programming_keys = {
     .values = mlx81118xab_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx81118xab_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x17A8u,
+    .prog_keys = &mlx81118xab_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx81118xab_ppm_loader = {
     .prog_keys = &mlx81118xab_programming_keys,
     .eeprom_verification_session = true,
@@ -92,12 +99,16 @@ const mlx_chip_t mlx81118xab = {
         .length = sizeof(mlx81118xab_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81118xab_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81118xab_flash,
         .flash_cs = &mlx81118xab_flash_cs,
         .nv_memory = &mlx81118xab_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81118xab_lin_loader,
         .ppm_loader = &mlx81118xab_ppm_loader,
         .uart_loader = NULL,
     },

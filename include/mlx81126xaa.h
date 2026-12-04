@@ -80,6 +80,13 @@ const mlx_prog_keys_t mlx81126xaa_programming_keys = {
     .values = mlx81126xaa_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx81126xaa_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x1FD0u,
+    .prog_keys = &mlx81126xaa_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx81126xaa_ppm_loader = {
     .prog_keys = &mlx81126xaa_programming_keys,
     .eeprom_verification_session = true,
@@ -92,12 +99,16 @@ const mlx_chip_t mlx81126xaa = {
         .length = sizeof(mlx81126xaa_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81126xaa_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81126xaa_flash,
         .flash_cs = &mlx81126xaa_flash_cs,
         .nv_memory = &mlx81126xaa_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81126xaa_lin_loader,
         .ppm_loader = &mlx81126xaa_ppm_loader,
         .uart_loader = NULL,
     },

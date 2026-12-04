@@ -92,12 +92,16 @@ const mlx_chip_t mlx90332c = {
         .length = sizeof(mlx90332c_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx90332c_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx90332c_flash,
         .flash_cs = &mlx90332c_flash_cs,
         .nv_memory = &mlx90332c_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = NULL,
         .ppm_loader = &mlx90332c_ppm_loader,
         .uart_loader = NULL,
     },

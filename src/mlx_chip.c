@@ -24,16 +24,34 @@
  * @details Implementations of the Melexis chip databases.
  */
 #include <stdint.h>
+#include <string.h>
 
 #include "mlx_chip.h"
+/* mulan2 */
+#include "mlx81315.h"
+#include "generic.h"
+/* mulan3 */
+#include "mlx81112xac.h"
+#include "mlx81112xad.h"
+#include "mlx81325xac.h"
+#include "mlx81325xba.h"
+/* mlx812xy */
+#include "mlx81206a04.h"
+#include "mlx81208a04.h"
 /* camcu */
 #include "mlx80339b02.h"
 #include "mlx80349a01.h"
 #include "mlx80349b01.h"
 #include "mlx81113xab.h"
+#include "mlx81113xbb.h"
+#include "mlx81113xbc.h"
+#include "mlx81114xab.h"
 #include "mlx81118xaa.h"
 #include "mlx81118xab.h"
 #include "mlx81119xaa.h"
+#include "mlx81123xaa.h"
+#include "mlx81124xac.h"
+#include "mlx81124xad.h"
 #include "mlx81126xaa.h"
 #include "mlx81160a01.h"
 #include "mlx81330b02.h"
@@ -57,14 +75,37 @@
 #include "mlx81118bba.h"
 #include "mlx90332c.h"
 
+const mlx_chip_t * mulan2_chips[] = {
+    &mlx81315,
+    &generic,
+};
+
+const mlx_chip_t * mulan3_chips[] = {
+    &mlx81112xac,
+    &mlx81112xad,
+    &mlx81325xac,
+    &mlx81325xba,
+};
+
+const mlx_chip_t * mlx812xy_chips[] = {
+    &mlx81206a04,
+    &mlx81208a04,
+};
+
 const mlx_chip_t * camcu_chips[] = {
     &mlx80339b02,
     &mlx80349a01,
     &mlx80349b01,
     &mlx81113xab,
+    &mlx81113xbb,
+    &mlx81113xbc,
+    &mlx81114xab,
     &mlx81118xaa,
     &mlx81118xab,
     &mlx81119xaa,
+    &mlx81123xaa,
+    &mlx81124xac,
+    &mlx81124xad,
     &mlx81126xaa,
     &mlx81160a01,
     &mlx81330b02,
@@ -90,6 +131,45 @@ const mlx_chip_t * ganymede_chips[] = {
     &mlx81118bba,
     &mlx90332c,
 };
+
+const mlx_chip_t * mlxchip_get_mulan2_chip(const char * identifier) {
+    if (identifier == NULL) {
+        return NULL;
+    }
+    for (uint16_t chip_index = 0u; chip_index < sizeof(mulan2_chips) / sizeof(mlx_chip_t *); chip_index++) {
+        if ((mulan2_chips[chip_index]->name != NULL) &&
+            (strcmp(mulan2_chips[chip_index]->name, identifier) == 0)) {
+            return mulan2_chips[chip_index];
+        }
+    }
+    return NULL;
+}
+
+const mlx_chip_t * mlxchip_get_mulan3_chip(const char * identifier) {
+    if (identifier == NULL) {
+        return NULL;
+    }
+    for (uint16_t chip_index = 0u; chip_index < sizeof(mulan3_chips) / sizeof(mlx_chip_t *); chip_index++) {
+        if ((mulan3_chips[chip_index]->rom.version != NULL) &&
+            (strcmp(mulan3_chips[chip_index]->rom.version, identifier) == 0)) {
+            return mulan3_chips[chip_index];
+        }
+    }
+    return NULL;
+}
+
+const mlx_chip_t * mlxchip_get_812xy_chip(const char * identifier) {
+    if (identifier == NULL) {
+        return NULL;
+    }
+    for (uint16_t chip_index = 0u; chip_index < sizeof(mlx812xy_chips) / sizeof(mlx_chip_t *); chip_index++) {
+        if ((mlx812xy_chips[chip_index]->name != NULL) &&
+            (strcmp(mlx812xy_chips[chip_index]->name, identifier) == 0)) {
+            return mlx812xy_chips[chip_index];
+        }
+    }
+    return NULL;
+}
 
 const mlx_chip_t * mlxchip_get_camcu_chip(uint16_t project_id) {
     for (uint16_t chip_index = 0u; chip_index < sizeof(camcu_chips) / sizeof(mlx_chip_t *); chip_index++) {

@@ -68,12 +68,16 @@ const mlx_chip_t mlx80349a01 = {
         .length = sizeof(mlx80349a01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx80349a01_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = NULL,
         .flash_cs = NULL,
         .nv_memory = &mlx80349a01_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = NULL,
         .ppm_loader = NULL,
         .uart_loader = &mlx80349a01_uart_loader,
     },

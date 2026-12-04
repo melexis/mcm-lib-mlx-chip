@@ -80,6 +80,13 @@ const mlx_prog_keys_t mlx91230aa_programming_keys = {
     .values = mlx91230aa_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx91230aa_lin_loader = {
+    .write_data_lin_resp = false,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x13DAu,
+    .prog_keys = &mlx91230aa_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx91230aa_ppm_loader = {
     .prog_keys = &mlx91230aa_programming_keys,
     .eeprom_verification_session = false,
@@ -92,12 +99,16 @@ const mlx_chip_t mlx91230aa = {
         .length = sizeof(mlx91230aa_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx91230aa_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx91230aa_flash,
         .flash_cs = &mlx91230aa_flash_cs,
         .nv_memory = &mlx91230aa_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx91230aa_lin_loader,
         .ppm_loader = &mlx91230aa_ppm_loader,
         .uart_loader = NULL,
     },

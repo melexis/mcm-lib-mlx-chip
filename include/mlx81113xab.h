@@ -83,12 +83,16 @@ const mlx_chip_t mlx81113xab = {
         .length = sizeof(mlx81113xab_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81113xab_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81113xab_flash,
         .flash_cs = &mlx81113xab_flash_cs,
         .nv_memory = &mlx81113xab_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = NULL,
         .ppm_loader = &mlx81113xab_ppm_loader,
         .uart_loader = NULL,
     },

@@ -92,12 +92,16 @@ const mlx_chip_t mlx81118xaa = {
         .length = sizeof(mlx81118xaa_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81118xaa_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .memories = {
         .flash = &mlx81118xaa_flash,
         .flash_cs = &mlx81118xaa_flash_cs,
         .nv_memory = &mlx81118xaa_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = NULL,
         .ppm_loader = &mlx81118xaa_ppm_loader,
         .uart_loader = NULL,
     },
