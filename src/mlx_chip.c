@@ -34,6 +34,7 @@
 #include "mlx81118xaa.h"
 #include "mlx81118xab.h"
 #include "mlx81119xaa.h"
+#include "mlx81126xaa.h"
 #include "mlx81160a01.h"
 #include "mlx81330b02.h"
 #include "mlx81332b02.h"
@@ -47,8 +48,8 @@
 #include "mlx81349b01.h"
 #include "mlx81350a01.h"
 #include "mlx81350b01.h"
-#include "mlx81352a01.h"
-#include "mlx81354a01.h"
+#include "mlx81352b01.h"
+#include "mlx81354b01.h"
 #include "mlx91230aa.h"
 #include "mlx91230ba.h"
 #include "mlx91230bb.h"
@@ -64,6 +65,7 @@ const mlx_chip_t * camcu_chips[] = {
     &mlx81118xaa,
     &mlx81118xab,
     &mlx81119xaa,
+    &mlx81126xaa,
     &mlx81160a01,
     &mlx81330b02,
     &mlx81332b02,
@@ -77,8 +79,8 @@ const mlx_chip_t * camcu_chips[] = {
     &mlx81349b01,
     &mlx81350a01,
     &mlx81350b01,
-    &mlx81352a01,
-    &mlx81354a01,
+    &mlx81352b01,
+    &mlx81354b01,
     &mlx91230aa,
     &mlx91230ba,
     &mlx91230bb,

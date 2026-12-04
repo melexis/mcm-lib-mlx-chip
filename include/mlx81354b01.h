@@ -1,6 +1,6 @@
 /**
  * @file
- * @brief Melexis MLX81354A01 chip database
+ * @brief Melexis MLX81354B01 chip database
  * @internal
  *
  * @copyright (C) 2024-2026 Melexis N.V.
@@ -21,8 +21,8 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.26.0 and provides the
- * declarations of the Melexis MLX81354A01 chip database.
+ * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * declarations of the Melexis MLX81354B01 chip database.
  * @{
  */
 #pragma once
@@ -35,14 +35,14 @@
 extern "C" {
 #endif
 
-const mlx_project_id_t mlx81354a01_project_ids[] = {
-    {.id = 0x2801u, .name = "MLX81354-xDC-AMx-000"},
-    {.id = 0x2802u, .name = "MLX81354-xDC-AMx-100"},
-    {.id = 0x2803u, .name = "MLX81354-xDC-AMx-200"},
-    {.id = 0x2804u, .name = "MLX81354-xLW-AMx-200"},
+const mlx_project_id_t mlx81354b01_project_ids[] = {
+    {.id = 0x2801u, .name = "MLX81354-xDC-BMx-002"},
+    {.id = 0x2802u, .name = "MLX81354-xDC-BMx-102"},
+    {.id = 0x2803u, .name = "MLX81354-xDC-BMx-202"},
+    {.id = 0x2804u, .name = "MLX81354-xLW-BMx-202"},
 };
 
-const mlx_flash_t mlx81354a01_flash = {
+const mlx_flash_t mlx81354b01_flash = {
     .start = 0x05800u,
     .length = 0x10000u,
     .page = 0x100u,
@@ -55,7 +55,7 @@ const mlx_flash_t mlx81354a01_flash = {
     .type = MEM_TYPE_AMALTHEA_XFE2,
 };
 
-const mlx_flash_cs_t mlx81354a01_flash_cs = {
+const mlx_flash_cs_t mlx81354b01_flash_cs = {
     .start = 0x05600u,
     .length = 0x00200u,
     .writeable = 0x100u,
@@ -65,7 +65,7 @@ const mlx_flash_cs_t mlx81354a01_flash_cs = {
     .type = MEM_TYPE_AMALTHEA_XFE2,
 };
 
-const mlx_nv_memory_t mlx81354a01_nv_memory = {
+const mlx_nv_memory_t mlx81354b01_nv_memory = {
     .start = 0x00400u,
     .length = 0x00640u,
     .writeable = 0x5B0u,
@@ -74,34 +74,34 @@ const mlx_nv_memory_t mlx81354a01_nv_memory = {
     .type = MEM_TYPE_AMALTHEA_XFE2,
 };
 
-const uint16_t mlx81354a01_programming_keys_values[] = {
+const uint16_t mlx81354b01_programming_keys_values[] = {
     0x5648u, 0xA5E4u, 0xA5E3u, 0x0007u, 0xAA4Au
 };
 
-const mlx_prog_keys_t mlx81354a01_programming_keys = {
-    .length = sizeof(mlx81354a01_programming_keys_values) / sizeof(uint16_t),
-    .values = mlx81354a01_programming_keys_values,
+const mlx_prog_keys_t mlx81354b01_programming_keys = {
+    .length = sizeof(mlx81354b01_programming_keys_values) / sizeof(uint16_t),
+    .values = mlx81354b01_programming_keys_values,
 };
 
-const mlx_ppm_loader_t mlx81354a01_ppm_loader = {
-    .prog_keys = &mlx81354a01_programming_keys,
+const mlx_ppm_loader_t mlx81354b01_ppm_loader = {
+    .prog_keys = &mlx81354b01_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
 };
 
-const mlx_chip_t mlx81354a01 = {
-    .name = "MLX81354A01",
+const mlx_chip_t mlx81354b01 = {
+    .name = "MLX81354B01",
     .project_ids = {
-        .length = sizeof(mlx81354a01_project_ids) / sizeof(mlx_project_id_t),
-        .values = mlx81354a01_project_ids
+        .length = sizeof(mlx81354b01_project_ids) / sizeof(mlx_project_id_t),
+        .values = mlx81354b01_project_ids
     },
     .memories = {
-        .flash = &mlx81354a01_flash,
-        .flash_cs = &mlx81354a01_flash_cs,
-        .nv_memory = &mlx81354a01_nv_memory,
+        .flash = &mlx81354b01_flash,
+        .flash_cs = &mlx81354b01_flash_cs,
+        .nv_memory = &mlx81354b01_nv_memory,
     },
     .bootloaders = {
-        .ppm_loader = &mlx81354a01_ppm_loader,
+        .ppm_loader = &mlx81354b01_ppm_loader,
         .uart_loader = NULL,
     },
 };
