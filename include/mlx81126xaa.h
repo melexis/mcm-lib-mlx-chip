@@ -39,6 +39,12 @@ const mlx_project_id_t mlx81126xaa_project_ids[] = {
     {.id = 0x2101u, .name = "MLX81126KLW-AAA-000"},
 };
 
+const mlx_protection_key_t mlx81126xaa_protection_key = {
+    .start = 0x05AE8u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_flash_t mlx81126xaa_flash = {
     .start = 0x05800u,
     .length = 0x08000u,
@@ -84,6 +90,7 @@ const mlx_ppm_loader_t mlx81126xaa_ppm_loader = {
     .prog_keys = &mlx81126xaa_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = true,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx81126xaa = {
@@ -92,6 +99,7 @@ const mlx_chip_t mlx81126xaa = {
         .length = sizeof(mlx81126xaa_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81126xaa_project_ids
     },
+    .protection_key = &mlx81126xaa_protection_key,
     .memories = {
         .flash = &mlx81126xaa_flash,
         .flash_cs = &mlx81126xaa_flash_cs,

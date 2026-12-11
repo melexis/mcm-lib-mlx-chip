@@ -39,6 +39,16 @@ const mlx_project_id_t mlx81118bba_project_ids[] = {
     {.id = 0x1803u, .name = "MLX81118KLW-BBA-000-RE"},
 };
 
+const uint32_t mlx81118bba_default_protection_keys[] = {
+    0x87654321u, 0xFEDCBA9u, 0x3456F012u, 0xBCDE789Au
+};
+
+const mlx_protection_key_t mlx81118bba_protection_key = {
+    .start = 0x00870u,
+    .length = 16u,
+    .defaults = mlx81118bba_default_protection_keys,
+};
+
 const mlx_flash_t mlx81118bba_flash = {
     .start = 0x08000u,
     .length = 0x10000u,
@@ -65,6 +75,7 @@ const mlx_ppm_loader_t mlx81118bba_ppm_loader = {
     .prog_keys = NULL,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
+    .seed_key_session = true,
 };
 
 const mlx_chip_t mlx81118bba = {
@@ -73,6 +84,7 @@ const mlx_chip_t mlx81118bba = {
         .length = sizeof(mlx81118bba_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81118bba_project_ids
     },
+    .protection_key = &mlx81118bba_protection_key,
     .memories = {
         .flash = &mlx81118bba_flash,
         .flash_cs = NULL,

@@ -43,6 +43,12 @@ const mlx_project_id_t mlx81350b01_project_ids[] = {
     {.id = 0x260Au, .name = "MLX81350-xLW-BMx-902"},
 };
 
+const mlx_protection_key_t mlx81350b01_protection_key = {
+    .start = 0x05A98u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_flash_t mlx81350b01_flash = {
     .start = 0x05800u,
     .length = 0x08000u,
@@ -88,6 +94,7 @@ const mlx_ppm_loader_t mlx81350b01_ppm_loader = {
     .prog_keys = &mlx81350b01_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx81350b01 = {
@@ -96,6 +103,7 @@ const mlx_chip_t mlx81350b01 = {
         .length = sizeof(mlx81350b01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81350b01_project_ids
     },
+    .protection_key = &mlx81350b01_protection_key,
     .memories = {
         .flash = &mlx81350b01_flash,
         .flash_cs = &mlx81350b01_flash_cs,

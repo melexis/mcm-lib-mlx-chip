@@ -7,6 +7,9 @@ filename_macro = f"DB_{mlx_chip.full_name}_H_".upper()
 def bool_to_c(value):
     return str(value).lower()
 
+def print_protection_key_default(keys):
+    return ", ".join(f"0x{key:04X}u" for key in keys)
+
 def print_prog_keys(keys):
     retval = ""
     for key in keys:
@@ -64,6 +67,24 @@ const mlx_project_id_t ${mlx_chip.full_name.lower()}_project_ids[] = {
     {.id = ${"0x%04X" % project_id}u, .name = "${mlx_chip.get_order_code(project_id)}"},
 % endfor
 };
+% if mlx_chip.protection_key is not None:
+% if mlx_chip.protection_key.default is not None:
+
+const uint32_t ${mlx_chip.full_name.lower()}_default_protection_keys[] = {
+    ${print_protection_key_default(mlx_chip.protection_key.default)}
+};
+% endif
+
+const mlx_protection_key_t ${mlx_chip.full_name.lower()}_protection_key = {
+    .start = ${"0x%05X" % mlx_chip.protection_key.start}u,
+    .length = ${mlx_chip.protection_key.length}u,
+% if mlx_chip.protection_key.default is not None:
+    .defaults = ${mlx_chip.full_name.lower()}_default_protection_keys,
+% else:
+    .defaults = NULL,
+% endif
+};
+% endif
 % if mlx_chip.flash is not None:
 
 const mlx_flash_t ${mlx_chip.full_name.lower()}_flash = {
@@ -131,6 +152,11 @@ const mlx_ppm_loader_t ${mlx_chip.full_name.lower()}_ppm_loader = {
 % else:
     .flash_cs_programming_session = false,
 % endif
+% if mlx_chip.ppm_loader.seed_key_session is not None:
+    .seed_key_session = true,
+% else:
+    .seed_key_session = false,
+% endif
 };
 % endif
 % if mlx_chip.uart_loader is not None:
@@ -150,6 +176,11 @@ const mlx_chip_t ${mlx_chip.full_name.lower()} = {
         .length = sizeof(${mlx_chip.full_name.lower()}_project_ids) / sizeof(mlx_project_id_t),
         .values = ${mlx_chip.full_name.lower()}_project_ids
     },
+% if mlx_chip.protection_key is not None:
+    .protection_key = &${mlx_chip.full_name.lower()}_protection_key,
+% else:
+    .protection_key = NULL,
+% endif
     .memories = {
 % if mlx_chip.flash is not None:
         .flash = &${mlx_chip.full_name.lower()}_flash,

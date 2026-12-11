@@ -40,6 +40,12 @@ const mlx_project_id_t mlx80349a01_project_ids[] = {
     {.id = 0x4A28u, .name = "MLX80349-KLW-AMX-020"},
 };
 
+const mlx_protection_key_t mlx80349a01_protection_key = {
+    .start = 0x05AA8u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_nv_memory_t mlx80349a01_nv_memory = {
     .start = 0x00800u,
     .length = 0x00400u,
@@ -68,6 +74,7 @@ const mlx_chip_t mlx80349a01 = {
         .length = sizeof(mlx80349a01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx80349a01_project_ids
     },
+    .protection_key = &mlx80349a01_protection_key,
     .memories = {
         .flash = NULL,
         .flash_cs = NULL,

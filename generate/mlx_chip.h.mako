@@ -54,6 +54,7 @@ typedef enum mlx_memory_type_e {                /**< flash type enum */
     MEM_TYPE_GANYMEDE_XFE = 2,                  /**< Ganymede XFE flash type */
     MEM_TYPE_GANYMEDE_KF = 3,                   /**< Ganymede KF flash type */
     MEM_TYPE_AMALTHEA_XFE2 = 4,                 /**< Amalthea XFE flash type (256 bytes pages) */
+    MEM_TYPE_GANYMEDE_KF2 = 5,                  /**< Ganymede KF flash type (ccit crc) */
 } mlx_memory_type_t;                            /**< flash type */
 
 typedef struct mlx_flash_s {
@@ -103,6 +104,7 @@ typedef struct mlx_ppm_loader_s {
     const mlx_prog_keys_t * prog_keys;
     bool eeprom_verification_session;
     bool flash_cs_programming_session;
+    bool seed_key_session;
 } mlx_ppm_loader_t;
 
 typedef struct mlx_uart_loader_s {
@@ -114,9 +116,16 @@ typedef struct mlx_bootloaders_s {
     const mlx_uart_loader_t * uart_loader;
 } mlx_bootloaders_t;
 
+typedef struct mlx_protection_key_s {
+    uint32_t start;
+    uint32_t length;
+    const uint32_t * defaults;
+} mlx_protection_key_t;
+
 typedef struct mlx_chip_s {
     const char * name;
     mlx_project_ids_t project_ids;
+    const mlx_protection_key_t * protection_key;
     mlx_memories_t memories;
     mlx_bootloaders_t bootloaders;
 } mlx_chip_t;
