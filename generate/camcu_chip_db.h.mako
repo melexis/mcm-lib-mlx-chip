@@ -64,6 +64,14 @@ const mlx_project_id_t ${mlx_chip.full_name.lower()}_project_ids[] = {
     {.id = ${"0x%04X" % project_id}u, .name = "${mlx_chip.get_order_code(project_id)}"},
 % endfor
 };
+% if mlx_chip.protection_key is not None:
+
+const mlx_protection_key_t ${mlx_chip.full_name.lower()}_protection_key = {
+    .start = ${"0x%05X" % mlx_chip.protection_key.start}u,
+    .length = ${mlx_chip.protection_key.length}u,
+    .defaults = NULL,
+};
+% endif
 % if mlx_chip.flash is not None:
 
 const mlx_flash_t ${mlx_chip.full_name.lower()}_flash = {
@@ -131,6 +139,11 @@ const mlx_ppm_loader_t ${mlx_chip.full_name.lower()}_ppm_loader = {
 % else:
     .flash_cs_programming_session = false,
 % endif
+% if mlx_chip.ppm_loader.seed_key_session is not None:
+    .seed_key_session = true,
+% else:
+    .seed_key_session = false,
+% endif
 };
 % endif
 % if mlx_chip.uart_loader is not None:
@@ -150,6 +163,11 @@ const mlx_chip_t ${mlx_chip.full_name.lower()} = {
         .length = sizeof(${mlx_chip.full_name.lower()}_project_ids) / sizeof(mlx_project_id_t),
         .values = ${mlx_chip.full_name.lower()}_project_ids
     },
+% if mlx_chip.protection_key is not None:
+    .protection_key = &${mlx_chip.full_name.lower()}_protection_key,
+% else:
+    .protection_key = NULL,
+% endif
     .memories = {
 % if mlx_chip.flash is not None:
         .flash = &${mlx_chip.full_name.lower()}_flash,

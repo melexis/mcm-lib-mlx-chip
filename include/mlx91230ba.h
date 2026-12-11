@@ -39,6 +39,12 @@ const mlx_project_id_t mlx91230ba_project_ids[] = {
     {.id = 0x0D02u, .name = "MLX91230-xDC-BAx-xxx"},
 };
 
+const mlx_protection_key_t mlx91230ba_protection_key = {
+    .start = 0x0FFF4u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_flash_t mlx91230ba_flash = {
     .start = 0x08000u,
     .length = 0x08000u,
@@ -84,6 +90,7 @@ const mlx_ppm_loader_t mlx91230ba_ppm_loader = {
     .prog_keys = &mlx91230ba_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx91230ba = {
@@ -92,6 +99,7 @@ const mlx_chip_t mlx91230ba = {
         .length = sizeof(mlx91230ba_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx91230ba_project_ids
     },
+    .protection_key = &mlx91230ba_protection_key,
     .memories = {
         .flash = &mlx91230ba_flash,
         .flash_cs = &mlx91230ba_flash_cs,

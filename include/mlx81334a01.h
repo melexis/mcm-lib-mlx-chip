@@ -39,6 +39,12 @@ const mlx_project_id_t mlx81334a01_project_ids[] = {
     {.id = 0x0901u, .name = "MLX81334-xLW-AMx-001"},
 };
 
+const mlx_protection_key_t mlx81334a01_protection_key = {
+    .start = 0x157F4u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_flash_t mlx81334a01_flash = {
     .start = 0x05800u,
     .length = 0x10000u,
@@ -74,6 +80,7 @@ const mlx_ppm_loader_t mlx81334a01_ppm_loader = {
     .prog_keys = &mlx81334a01_programming_keys,
     .eeprom_verification_session = false,
     .flash_cs_programming_session = false,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx81334a01 = {
@@ -82,6 +89,7 @@ const mlx_chip_t mlx81334a01 = {
         .length = sizeof(mlx81334a01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81334a01_project_ids
     },
+    .protection_key = &mlx81334a01_protection_key,
     .memories = {
         .flash = &mlx81334a01_flash,
         .flash_cs = NULL,

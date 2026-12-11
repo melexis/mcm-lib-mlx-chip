@@ -40,6 +40,12 @@ const mlx_project_id_t mlx81339b02_project_ids[] = {
     {.id = 0x2508u, .name = "MLX81339-KLW-BMX-202"},
 };
 
+const mlx_protection_key_t mlx81339b02_protection_key = {
+    .start = 0x05AC0u,
+    .length = 8u,
+    .defaults = NULL,
+};
+
 const mlx_flash_t mlx81339b02_flash = {
     .start = 0x05800u,
     .length = 0x08000u,
@@ -75,6 +81,7 @@ const mlx_ppm_loader_t mlx81339b02_ppm_loader = {
     .prog_keys = &mlx81339b02_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
+    .seed_key_session = false,
 };
 
 const mlx_uart_loader_t mlx81339b02_uart_loader = {
@@ -87,6 +94,7 @@ const mlx_chip_t mlx81339b02 = {
         .length = sizeof(mlx81339b02_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81339b02_project_ids
     },
+    .protection_key = &mlx81339b02_protection_key,
     .memories = {
         .flash = &mlx81339b02_flash,
         .flash_cs = NULL,

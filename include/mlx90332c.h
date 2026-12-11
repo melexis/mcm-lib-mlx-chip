@@ -84,6 +84,7 @@ const mlx_ppm_loader_t mlx90332c_ppm_loader = {
     .prog_keys = &mlx90332c_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = true,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx90332c = {
@@ -92,6 +93,7 @@ const mlx_chip_t mlx90332c = {
         .length = sizeof(mlx90332c_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx90332c_project_ids
     },
+    .protection_key = NULL,
     .memories = {
         .flash = &mlx90332c_flash,
         .flash_cs = &mlx90332c_flash_cs,
