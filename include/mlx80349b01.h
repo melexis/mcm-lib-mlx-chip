@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.0 and provides the
  * declarations of the Melexis MLX80349B01 chip database.
  * @{
  */
@@ -37,6 +37,7 @@ extern "C" {
 
 const mlx_project_id_t mlx80349b01_project_ids[] = {
     {.id = 0x4B1Eu, .name = "MLX80349-KLW-BMX-010"},
+    {.id = 0x4B1Fu, .name = "MLX80349-KLW-BMX-011"},
     {.id = 0x4B28u, .name = "MLX80349-KLW-BMX-020"},
 };
 
