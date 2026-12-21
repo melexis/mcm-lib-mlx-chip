@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81126xAA chip database.
  * @{
  */
@@ -37,6 +37,12 @@ extern "C" {
 
 const mlx_project_id_t mlx81126xaa_project_ids[] = {
     {.id = 0x2101u, .name = "MLX81126KLW-AAA-000"},
+};
+
+const mlx_protection_key_t mlx81126xaa_protection_key = {
+    .start = 0x05AE8u,
+    .length = 8u,
+    .defaults = NULL,
 };
 
 const mlx_flash_t mlx81126xaa_flash = {
@@ -91,6 +97,7 @@ const mlx_ppm_loader_t mlx81126xaa_ppm_loader = {
     .prog_keys = &mlx81126xaa_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = true,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx81126xaa = {
@@ -102,6 +109,7 @@ const mlx_chip_t mlx81126xaa = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = &mlx81126xaa_protection_key,
     .memories = {
         .flash = &mlx81126xaa_flash,
         .flash_cs = &mlx81126xaa_flash_cs,

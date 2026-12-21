@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81315 chip database.
  * @{
  */
@@ -73,6 +73,7 @@ const mlx_chip_t mlx81315 = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = NULL,
     .memories = {
         .flash = &mlx81315_flash,
         .flash_cs = NULL,

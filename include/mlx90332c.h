@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX90332C chip database.
  * @{
  */
@@ -84,6 +84,7 @@ const mlx_ppm_loader_t mlx90332c_ppm_loader = {
     .prog_keys = &mlx90332c_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = true,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx90332c = {
@@ -95,6 +96,7 @@ const mlx_chip_t mlx90332c = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = NULL,
     .memories = {
         .flash = &mlx90332c_flash,
         .flash_cs = &mlx90332c_flash_cs,

@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81114xAB chip database.
  * @{
  */
@@ -37,6 +37,12 @@ extern "C" {
 
 const mlx_project_id_t mlx81114xab_project_ids[] = {
     {.id = 0x1403u, .name = "MLX81114KDC-AAB-000"},
+};
+
+const mlx_protection_key_t mlx81114xab_protection_key = {
+    .start = 0x0D7F4u,
+    .length = 8u,
+    .defaults = NULL,
 };
 
 const mlx_flash_t mlx81114xab_flash = {
@@ -96,6 +102,7 @@ const mlx_chip_t mlx81114xab = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = &mlx81114xab_protection_key,
     .memories = {
         .flash = &mlx81114xab_flash,
         .flash_cs = &mlx81114xab_flash_cs,

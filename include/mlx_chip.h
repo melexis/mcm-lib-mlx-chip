@@ -108,6 +108,7 @@ typedef struct mlx_ppm_loader_s {
     const mlx_prog_keys_t * prog_keys;
     bool eeprom_verification_session;
     bool flash_cs_programming_session;
+    bool seed_key_session;
 } mlx_ppm_loader_t;
 
 typedef struct mlx_uart_loader_s {
@@ -124,10 +125,17 @@ typedef struct mlx_rom_s {
     const char * version;
 } mlx_rom_t;
 
+typedef struct mlx_protection_key_s {
+    uint32_t start;
+    uint32_t length;
+    const uint32_t * defaults;
+} mlx_protection_key_t;
+
 typedef struct mlx_chip_s {
     const char * name;
     mlx_project_ids_t project_ids;
     mlx_rom_t rom;
+    const mlx_protection_key_t * protection_key;
     mlx_memories_t memories;
     mlx_bootloaders_t bootloaders;
 } mlx_chip_t;

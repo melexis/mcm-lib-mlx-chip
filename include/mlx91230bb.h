@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX91230BB chip database.
  * @{
  */
@@ -43,6 +43,12 @@ const mlx_project_id_t mlx91230bb_project_ids[] = {
     {.id = 0x0D07u, .name = "MLX91231KDC-BBC-000"},
     {.id = 0x0D08u, .name = "MLX91230KDC-BBC-200"},
     {.id = 0x0D09u, .name = "MLX91231KGO-BBC-000"},
+};
+
+const mlx_protection_key_t mlx91230bb_protection_key = {
+    .start = 0x0FFF4u,
+    .length = 8u,
+    .defaults = NULL,
 };
 
 const mlx_flash_t mlx91230bb_flash = {
@@ -97,6 +103,7 @@ const mlx_ppm_loader_t mlx91230bb_ppm_loader = {
     .prog_keys = &mlx91230bb_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = true,
+    .seed_key_session = false,
 };
 
 const mlx_uart_loader_t mlx91230bb_uart_loader = {
@@ -112,6 +119,7 @@ const mlx_chip_t mlx91230bb = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = &mlx91230bb_protection_key,
     .memories = {
         .flash = &mlx91230bb_flash,
         .flash_cs = &mlx91230bb_flash_cs,

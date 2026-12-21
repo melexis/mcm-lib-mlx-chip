@@ -100,6 +100,7 @@ const mlx_chip_t ${mlx_chip.full_name.lower()} = {
         .version = NULL,
 % endif
     },
+    .protection_key = NULL,
     .memories = {
 % if mlx_chip.flash is not None:
         .flash = &${mlx_chip.full_name.lower()}_flash,

@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.27.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81354B01 chip database.
  * @{
  */
@@ -40,6 +40,12 @@ const mlx_project_id_t mlx81354b01_project_ids[] = {
     {.id = 0x2802u, .name = "MLX81354-xDC-BMx-102"},
     {.id = 0x2803u, .name = "MLX81354-xDC-BMx-202"},
     {.id = 0x2804u, .name = "MLX81354-xLW-BMx-202"},
+};
+
+const mlx_protection_key_t mlx81354b01_protection_key = {
+    .start = 0x05AD8u,
+    .length = 8u,
+    .defaults = NULL,
 };
 
 const mlx_flash_t mlx81354b01_flash = {
@@ -94,6 +100,7 @@ const mlx_ppm_loader_t mlx81354b01_ppm_loader = {
     .prog_keys = &mlx81354b01_programming_keys,
     .eeprom_verification_session = true,
     .flash_cs_programming_session = false,
+    .seed_key_session = false,
 };
 
 const mlx_chip_t mlx81354b01 = {
@@ -105,6 +112,7 @@ const mlx_chip_t mlx81354b01 = {
     .rom = {
         .version = NULL,
     },
+    .protection_key = &mlx81354b01_protection_key,
     .memories = {
         .flash = &mlx81354b01_flash,
         .flash_cs = &mlx81354b01_flash_cs,
