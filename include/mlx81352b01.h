@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.29.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81352B01 chip database.
  * @{
  */
@@ -39,7 +39,7 @@ const mlx_project_id_t mlx81352b01_project_ids[] = {
     {.id = 0x2701u, .name = "MLX81352-xDC-BMx-002"},
     {.id = 0x2702u, .name = "MLX81352-xDC-BMx-102"},
     {.id = 0x2703u, .name = "MLX81352-xDC-BMx-202"},
-    {.id = 0x2704u, .name = "MLX81352-xLW-BMx-200"},
+    {.id = 0x2704u, .name = "MLX81352-xLW-BMx-202"},
 };
 
 const mlx_protection_key_t mlx81352b01_protection_key = {
@@ -89,6 +89,13 @@ const mlx_prog_keys_t mlx81352b01_programming_keys = {
     .values = mlx81352b01_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx81352b01_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x1FDAu,
+    .prog_keys = &mlx81352b01_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx81352b01_ppm_loader = {
     .prog_keys = &mlx81352b01_programming_keys,
     .eeprom_verification_session = true,
@@ -102,6 +109,9 @@ const mlx_chip_t mlx81352b01 = {
         .length = sizeof(mlx81352b01_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81352b01_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .protection_key = &mlx81352b01_protection_key,
     .memories = {
         .flash = &mlx81352b01_flash,
@@ -109,6 +119,7 @@ const mlx_chip_t mlx81352b01 = {
         .nv_memory = &mlx81352b01_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81352b01_lin_loader,
         .ppm_loader = &mlx81352b01_ppm_loader,
         .uart_loader = NULL,
     },

@@ -100,6 +100,13 @@ typedef struct mlx_prog_keys_s {
     const uint16_t * values;
 } mlx_prog_keys_t;
 
+typedef struct mlx_lin_loader_s {
+    bool write_data_lin_resp;
+    bool write_data_fast_resp;
+    uint32_t addr_flash_keys;
+    const mlx_prog_keys_t * prog_keys;
+} mlx_lin_loader_t;
+
 typedef struct mlx_ppm_loader_s {
     const mlx_prog_keys_t * prog_keys;
     bool eeprom_verification_session;
@@ -112,9 +119,14 @@ typedef struct mlx_uart_loader_s {
 } mlx_uart_loader_t;
 
 typedef struct mlx_bootloaders_s {
+    const mlx_lin_loader_t * lin_loader;
     const mlx_ppm_loader_t * ppm_loader;
     const mlx_uart_loader_t * uart_loader;
 } mlx_bootloaders_t;
+
+typedef struct mlx_rom_s {
+    const char * version;
+} mlx_rom_t;
 
 typedef struct mlx_protection_key_s {
     uint32_t start;
@@ -125,10 +137,23 @@ typedef struct mlx_protection_key_s {
 typedef struct mlx_chip_s {
     const char * name;
     mlx_project_ids_t project_ids;
+    mlx_rom_t rom;
     const mlx_protection_key_t * protection_key;
     mlx_memories_t memories;
     mlx_bootloaders_t bootloaders;
 } mlx_chip_t;
+
+extern const mlx_chip_t * mulan2_chips[];
+
+const mlx_chip_t * mlxchip_get_mulan2_chip(const char * identifier);
+
+extern const mlx_chip_t * mulan3_chips[];
+
+const mlx_chip_t * mlxchip_get_mulan3_chip(const char * identifier);
+
+extern const mlx_chip_t * mlx812xy_chips[];
+
+const mlx_chip_t * mlxchip_get_812xy_chip(const char * identifier);
 
 extern const mlx_chip_t * camcu_chips[];
 

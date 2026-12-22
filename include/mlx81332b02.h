@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.29.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81332B02 chip database.
  * @{
  */
@@ -90,6 +90,13 @@ const mlx_prog_keys_t mlx81332b02_programming_keys = {
     .values = mlx81332b02_programming_keys_values,
 };
 
+const mlx_lin_loader_t mlx81332b02_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0x17DAu,
+    .prog_keys = &mlx81332b02_programming_keys,
+};
+
 const mlx_ppm_loader_t mlx81332b02_ppm_loader = {
     .prog_keys = &mlx81332b02_programming_keys,
     .eeprom_verification_session = false,
@@ -103,6 +110,9 @@ const mlx_chip_t mlx81332b02 = {
         .length = sizeof(mlx81332b02_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81332b02_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .protection_key = &mlx81332b02_protection_key,
     .memories = {
         .flash = &mlx81332b02_flash,
@@ -110,6 +120,7 @@ const mlx_chip_t mlx81332b02 = {
         .nv_memory = &mlx81332b02_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81332b02_lin_loader,
         .ppm_loader = &mlx81332b02_ppm_loader,
         .uart_loader = NULL,
     },

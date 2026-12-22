@@ -21,7 +21,7 @@
  *
  * @ingroup lib_mlx_chip
  *
- * @details This file was automatically generated using pymlxchip v4.29.0 and provides the
+ * @details This file was automatically generated using pymlxchip v4.29.1 and provides the
  * declarations of the Melexis MLX81118BBA chip database.
  * @{
  */
@@ -71,6 +71,13 @@ const mlx_nv_memory_t mlx81118bba_nv_memory = {
     .type = MEM_TYPE_GANYMEDE_KF2,
 };
 
+const mlx_lin_loader_t mlx81118bba_lin_loader = {
+    .write_data_lin_resp = true,
+    .write_data_fast_resp = true,
+    .addr_flash_keys = 0u,
+    .prog_keys = NULL,
+};
+
 const mlx_ppm_loader_t mlx81118bba_ppm_loader = {
     .prog_keys = NULL,
     .eeprom_verification_session = true,
@@ -84,6 +91,9 @@ const mlx_chip_t mlx81118bba = {
         .length = sizeof(mlx81118bba_project_ids) / sizeof(mlx_project_id_t),
         .values = mlx81118bba_project_ids
     },
+    .rom = {
+        .version = NULL,
+    },
     .protection_key = &mlx81118bba_protection_key,
     .memories = {
         .flash = &mlx81118bba_flash,
@@ -91,6 +101,7 @@ const mlx_chip_t mlx81118bba = {
         .nv_memory = &mlx81118bba_nv_memory,
     },
     .bootloaders = {
+        .lin_loader = &mlx81118bba_lin_loader,
         .ppm_loader = &mlx81118bba_ppm_loader,
         .uart_loader = NULL,
     },
